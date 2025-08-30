@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!--<script src="jquery-3.6.0.js"></script>-->
+  <style>
+    
+  </style>
+ 
+</head>
+<body>
+  <script>
+  $(function () {
+   
+    // 4.点击显示或者隐藏更多的分享图标
+    function share (){
+        var isOpen = false;  //標識當前的狀態，初始為關閉
+        var $shareMore = $('#showMore');
+        var $parent = $shareMore.parent();
+        var $prevAll = $shareMore.prevAll('a:lt(2)');
+        var $children = $shareMore.children('b');
+        $shareMore.click(function(){
+            if (isOpen) {  // 去關閉
+              isOpen = false
+              $prevAll.hide();
+              $children.removeClass('backword');
+              $parent.css('width','155')
+              //$parent.width(parseFloat($parent.width()) - 44);
+            } else { // 去打開
+              isOpen = true
+              $prevAll.show();
+              $children.addClass('backword');
+              $parent.css('width','200')
+              //$parent.width(parseFloat($parent.width()) + 44)
+            }
+        })
+        isOpen = !isOpen;
+    }
+  
+  })
+  </script>
+  
+</body>
+</html>

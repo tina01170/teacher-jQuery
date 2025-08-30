@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script src="jquery-3.6.0.js"></script>
+  <style>
+      * {
+        list-style:none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav {
+        height:60px;
+        border-bottom:1px solid #ccc;
+        border-top:1px solid #ccc;
+        margin:20px;
+        position: relative;
+      }
+
+      .menu {
+        display:flex;
+        height:60px;
+        margin:0 -15px;
+      }
+
+      .menu li {
+        padding:0 15px;
+      }
+
+      .menu li a {
+        display:block;
+        line-height: 60px;
+        text-decoration: none;
+        font-size: 20px;
+        text-transform:capitalize;
+        color:#000;
+        transition: color .5s;
+      }
+
+      .menu li a:hover {
+        color:#ff2d2d;
+      }
+
+      .menu-bar {
+        display:none;
+      }
+
+      @media screen and (max-width:768px){
+        .menu-bar {
+            display:block;
+        }
+        .menu {
+          display: block;
+          padding: 0;
+          margin: 0;
+          width: 100%;
+          height: auto;
+          position: absolute;
+          top:61px;
+          left:0;
+          background-color: #ccc;
+          display:none;
+        }
+        .menu li {
+          padding:0;
+         /* margin: 10px 0;*/
+        }
+        .menu li a {
+          font-size: 18px;
+          line-height:38px;
+        }
+      }
+    
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <span class="menu-bar"><i class="fas fa-bars"></i></span>
+   
+    <ul class="menu">
+      <li><a href="">Home</a></li>
+      <li><a href="">travel</a></li>
+      <li><a href="">food</a></li>
+      <li><a href="">fashion</a></li>
+    </ul>
+  </nav>  
+  
+  <script>
+  $(function(){
+    var $toggle = $('.menu-bar');
+    //console.log($toggle)
+
+    $toggle.click(function(){
+      $toggle.css("display","block")
+    })
+
+  })
+  </script>
+</body>
+</html>

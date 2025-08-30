@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>導欄列下拉選單動畫</title>
+    <script src="jquery-3.6.0.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            box-sizing: border-box;
+        }
+
+        #navigation {
+           height: 18px;
+           margin: 15px auto;
+           width: 784px;
+            padding:10px;
+        }
+
+        #navigation ul {
+            
+        }
+
+        #navigation ul li {
+          float:left;
+          margin-right:35px;
+          position: relative;
+        }
+
+        #navigation ul li a {
+            display: block;
+            font-size: 18px;
+            padding:5px 8px;
+            font-weight: 700;
+            text-decoration: none;
+            color:#000;
+        }
+
+        #navigation ul li a:hover {
+            background-color:#000;
+            color:#fff;
+        }
+
+        #navigation ul li ul {
+            position: absolute;
+            width:100px;
+            background-color:#D0D0D0;
+            overflow: hidden;
+            display: none;
+        }
+
+        #navigation ul li ul li {
+            border-bottom: 1px solid #fff;
+            text-align: left;
+            font-size: 16px;
+            width: 100%;
+
+        }
+
+        #navigation ul li ul li a {
+            
+        }
+
+    </style>
+     <script>
+        $(document).ready(function(){
+            $("#navigation>ul>li:has(ul)").hover(function(){
+                $(this).children('ul').stop().slideDown(1000);
+                $(this).children('ul').slideUp(1000);
+
+            
+            })
+        })
+
+     </script>
+</head>
+<body>
+    <div id="navigation">
+        <ul class="nav">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Service</a>
+                <ul>
+                    <li><a href="#">Marketing</a></li>
+                    <li><a href="#">Webdesign</a></li>
+                    <li><a href="#">Sales</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Marketing</a>
+                <ul>
+                    <li><a href="#">Marketing</a></li>
+                    <li><a href="#">Webdesign</a></li>
+                    <li><a href="#">Sales</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Webdesign</a></li>
+            <li><a href="#">Sales</a></li>
+        </ul>
+    </div>
+   
+</body>
+</html>

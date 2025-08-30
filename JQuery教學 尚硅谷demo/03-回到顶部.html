@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>回到顶部</title>
+    <style>
+        #to_top {
+            width: 30px;
+            height: 40px;
+            /*font: 14px/20px arial;*/
+            text-align: center;
+            background-color: #06c;
+           /* background: #06c;*/
+            position: fixed;
+            cursor: pointer;
+            color: #fff;
+            left: 1250px;
+            top: 500px;
+        }
+    </style>
+</head>
+<body style="height: 1000px">
+    <div class="container">
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Similique eius odio consectetur, quod quisquam sit aspernatur non dolorum hic modi animi dolores a illum doloremque sed doloribus. Aspernatur, vel ipsa voluptatibus distinctio consequuntur dicta culpa ad voluptate perspiciatis quos dolorem optio modi explicabo, sit atque. Officia quaerat porro suscipit ad impedit dolores neque ipsum optio deserunt laborum repellat quo, odit, fugiat cumque eveniet. Quod mollitia accusamus, ducimus obcaecati, aliquam harum odio deserunt velit reiciendis laboriosam a, officia quibusdam facilis molestiae quam eaque voluptas vel possimus libero. Provident aut odit ducimus maiores nostrum officia praesentium explicabo fuga assumenda soluta. Obcaecati repellendus error eligendi odit mollitia deleniti tenetur at vero perspiciatis assumenda numquam hic, nihil facere eius nemo recusandae pariatur maiores tempore atque dignissimos, incidunt provident debitis. Atque esse soluta aliquam repellat laudantium facere voluptas ratione nihil. Distinctio et culpa a ex explicabo officiis animi vero, deserunt nam perspiciatis enim? Magnam itaque aut cum architecto, vel quos magni ipsum maiores totam eveniet vitae repellat impedit, delectus laudantium. Veniam expedita modi corporis architecto voluptatum sint doloremque quaerat odio voluptatibus! Autem, magnam doloribus mollitia necessitatibus perspiciatis fugiat! Repellendus corrupti tenetur odio quasi nesciunt, nisi sequi autem est reprehenderit qui enim porro ipsa, fugit deleniti sint blanditiis, explicabo debitis libero repellat quaerat fugiat! Debitis deserunt harum velit magni dolorum in molestiae, sed eaque pariatur hic praesentium et! Pariatur fuga minus nam porro ad minima doloribus cupiditate similique iusto libero rerum sapiente tempore illo vitae ratione deleniti, unde inventore, laborum impedit! Molestiae repudiandae culpa et, consequatur, obcaecati necessitatibus dolorem, nisi omnis consectetur eligendi quia. Quae eaque aliquid nemo quo excepturi sint esse assumenda, aperiam aut commodi eveniet possimus, earum aspernatur nulla aliquam vitae recusandae, illum nam porro quidem voluptatem cum molestias. Repudiandae beatae dolore sed cum magni ab, quisquam suscipit mollitia officia dolorem illo, cupiditate optio?</p>
+    </div>
+<div id="to_top">返回顶部</div>
+<script type="text/javascript" src="js/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        $('#to_top').click(function () {
+            //$('html,body').scrollTop(0);
+
+            var $html = $('html,body');
+            var distance = $(document.documentElement).scrollTop() + $(document.body).scrollTop();
+            var time = 500;
+            var intervalTime = 50;
+            var itemDistance = distance / (time / intervalTime);
+            var timer = setInterval(function () {
+                $html.scrollTop($html.scrollTop() - itemDistance);
+                if ($html.scrollTop() >= 0) {
+                    $html.scrollTop(0); // 修正位置
+                    clearInterval(timer); // 停止定时器
+                }
+            }, intervalTime);
+        });
+    });
+</script>
+</body>
+</html>

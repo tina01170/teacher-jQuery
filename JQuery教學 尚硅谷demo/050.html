@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+  </head>
+  <body>
+    <script>
+    $(function () {
+        function clickproductTabs (){
+          var $list = $('#product_detail>.main_tabs>li');
+          //var $content = $('#product_detail > div:not(:first)'); // 排除第一個
+          var $content = $('#product_detail > div:gt(0)');
+          // gt 匹配所有大于给定索引值的元素  gt(0)  查照比0大的元素，也就是排除第一個div
+          $list.click(click,function(){
+              $list.removeClass('current');  // $(this).removeClass('current')
+              this.className = "current";
+              $content.hide();
+              var index = $(this).index;
+              $content.eq(index).show();
+              //$content[index].style.display = "block";
+          })
+
+        }
+
+    })
+    </script>
+  
+     
+    
+
+    
+   
+  </body>
+</html>
